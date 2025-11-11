@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết đơn hàng</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h1>Chi tiết đơn hàng #<span th:text="${order.id}"></span></h1>
+    <p><strong>Ngày đặt:</strong> <span th:text="${#dates.format(order.orderDate, 'yyyy-MM-dd HH:mm')}"></span></p>
+    <p><strong>Khách hàng:</strong> <span th:text="${order.customerName}"></span></p>
+    <p><strong>Email:</strong> <span th:text="${order.customerEmail}"></span></p>
+    <p><strong>Điện thoại:</strong> <span th:text="${order.customerPhone}"></span></p>
+    <p><strong>Địa chỉ:</strong> <span th:text="${order.shippingAddress}"></span></p>
+
+    <h3>Mặt hàng</h3>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Sách</th>
+            <th>Số lượng</th>
+            <th>Giá</th>
+            <th>Thành tiền</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="it : ${order.items}">
+            <td th:text="${it.book.name}"></td>
+            <td th:text="${it.quantity}"></td>
+            <td th:text="${it.price}"></td>
+            <td th:text="${#numbers.formatDecimal(it.price.multiply(T(java.math.BigDecimal).valueOf(it.quantity)), 0, 'COMMA', 0, 'POINT')}"></td>
+        </tr>
+        </tbody>
+    </table>
+    <p><strong>Tổng:</strong> <span th:text="${order.totalAmount}"></span></p>
+    <a href="/admin/orders" class="btn btn-secondary">Quay lại</a>
+</div>
+</body>
+</html>
